@@ -1,0 +1,31 @@
+[package]
+name = "aglow"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+authors = ["Molten Labs <hello@moltenlabs.dev>"]
+license = "MIT OR Apache-2.0"
+description = "Render Markdown beautifully in the terminal 🔥"
+repository = "https://github.com/moltenlabs/aglow"
+homepage = "https://molten.dev"
+documentation = "https://docs.rs/aglow"
+readme = "README.md"
+keywords = ["markdown", "terminal", "render", "cli", "glow"]
+categories = ["command-line-interface", "text-processing"]
+include = ["src/**/*", "Cargo.toml", "LICENSE-*", "README.md", "CHANGELOG.md"]
+
+[[bin]]
+name = "aglow"
+path = "src/main.rs"
+
+[dependencies]
+glyphs = "0.1"
+lacquer = "0.1"
+molten_brand = { version = "0.1", optional = true }
+pulldown-cmark = "0.10"
+unicode-width = "0.1"
+clap = { version = "4", features = ["derive"] }
+
+[features]
+default = []
+brand = ["molten_brand"]
